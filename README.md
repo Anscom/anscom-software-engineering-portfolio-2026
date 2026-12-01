@@ -13,6 +13,7 @@ problem, the architecture, what I personally built, and the engineering decision
 | # | Project | Summary | Stack |
 |---|---|---|---|
 | 01 | [**Multi-Outlet Inventory & Procurement System**](project-01-inventory-system/) | Production inventory platform for a multi-outlet retail business: batch and expiry tracking, purchasing, warehouse-to-outlet stock requests, stocktakes and discrepancy resolution. Built solo, in daily use. | TypeScript · React · Node.js/Express · Firestore · Google Cloud Run |
+| 02 | [**Referral System**](project-02-referral-system/) | Loan referral marketplace: one application is referred to every licensed lender it matches; lenders send offers (manual or automatic), the borrower accepts one and checks in at the office. Verified Singpass data, anonymity until acceptance, automatic document redaction, WhatsApp notifications. | TypeScript · Next.js · Node.js/Express · PostgreSQL (Supabase) · Google Cloud Run |
 
 *More projects will be added.*
 
@@ -37,6 +38,29 @@ dispatched, received) is recorded, and every gap has to have a reason before it 
 [Technical Q&A](project-01-inventory-system/docs/technical-qa.md) ·
 [Architecture](project-01-inventory-system/docs/architecture.md) ·
 [Design decisions](project-01-inventory-system/docs/design-decisions.md)
+
+---
+
+### 02 · Referral System
+
+[![Referral system: animated walkthrough of the referral journey](project-02-referral-system/images/referral-flow.gif)](project-02-referral-system/)
+
+Borrowers used to visit lender after lender and hand each one their full details before
+seeing a single offer. I built a marketplace where a borrower applies **once**, every
+licensed lender whose rules fit sees the application **without the borrower's identity**,
+and offers come to the borrower. The platform earns a referral fee on each loan paid out.
+
+- **Role:** sole engineer, from data model and API to three portals, integrations, security and CI/CD
+- **Scale:** ~100k lines of TypeScript and SQL · ~145 REST endpoints · 3 portals (borrower,
+  lender, admin) · ~45 database migrations · ~100 commits in 4 months
+- **Highlights:** Singpass (OIDC + PKCE) verified data the browser can't fake · legal fee caps
+  enforced in the database · atomic, lock-based state changes · automatic document redaction
+  with OCR · auto-offers with a weighted draw · WhatsApp notifications · RAG help assistant
+
+**[Read the case study →](project-02-referral-system/)** ·
+[Requirements](project-02-referral-system/docs/requirements.md) ·
+[Technical Q&A](project-02-referral-system/docs/technical-qa.md) ·
+[Architecture](project-02-referral-system/docs/architecture.md)
 
 ---
 
